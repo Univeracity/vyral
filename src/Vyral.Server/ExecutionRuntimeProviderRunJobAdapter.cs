@@ -77,7 +77,8 @@ public sealed class ExecutionRuntimeProviderRunJobAdapter
         request.ArtifactDirectory = artifactDirectory;
         if (string.IsNullOrWhiteSpace(request.CorrelationId))
         {
-            request.CorrelationId = Guid.NewGuid().ToString("N");
+            // The durable run assigns a correlation ID. Keep an omitted ID stable in the hashed payload.
+            request.CorrelationId = string.Empty;
         }
 
         var payload = new ProviderRunJobPayload
@@ -189,7 +190,7 @@ public sealed class ExecutionRuntimeProviderRunJobAdapter
             Capability = result?.Capability ?? request?.Capability ?? string.Empty,
             Operation = result?.Operation ?? request?.Operation ?? string.Empty,
             Mode = result?.Mode ?? request?.Mode ?? string.Empty,
-            CorrelationId = request?.CorrelationId ?? run.CorrelationId,
+            CorrelationId = string.IsNullOrWhiteSpace(request?.CorrelationId) ? run.CorrelationId : request.CorrelationId,
             RequestHash = request?.DecisionPolicy is null
                 ? ProviderHash.Sha256(request?.Payload.ToJsonString(ProviderJson.Options))
                 : run.PayloadHash,
