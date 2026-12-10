@@ -49,11 +49,12 @@ that was produced for 0.2. A future execution minor release must regenerate its
 qualification evidence and update all related package and descriptor versions
 together.
 
-The general GitHub package release is `v0.3.4`: core NuGet and HTTP SDK packages
-use `0.3.4`, and the prototype Python runtime uses `0.1.4`. The HTTP SDKs
-are attached as archives; npm registry delivery is deferred. The server container
+The Python and HTTP SDK release is `v0.3.5`: the prototype Python runtime uses
+`0.1.5` and the HTTP SDKs use `0.3.5`. Core NuGet packages use `0.3.4`.
+HTTP SDK archives are attached to the GitHub release. JavaScript registry
+delivery uses a separate npm staging and approval step. The server container
 remains the separately tagged `server-v0.3.8` release. Contract catalog versions
-remain `0.3.0` within this compatible patch; execution evidence remains on `0.2.0`.
+remain `0.3.0` within this compatible patch. Execution evidence remains on `0.2.0`.
 
 Source versions do not assert registry availability. The first publication
 cohort is intentionally small: core contracts, local runtime, local execution,

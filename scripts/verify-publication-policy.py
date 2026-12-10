@@ -126,7 +126,7 @@ def main() -> int:
     for requirement in (
         "workflow_dispatch:",
         "release_tag:",
-        "v0.3.4",
+        "v0.3.5",
         "confirm:",
         "type: boolean",
         "GITHUB_TOKEN: ${{ github.token }}",
@@ -134,11 +134,13 @@ def main() -> int:
         "git cat-file -t \"refs/tags/${RELEASE_TAG}\"",
         ".verification.verified == true",
         "release-integrity.yml/runs?head_sha=",
-        "name: publish-nuget",
+        "name: publish-npm",
+        "npm stage publish ./vyral-client-0.3.5.tgz",
+        "run-id: ${{ needs.validate.outputs.release_run_id }}",
+        "python3 scripts/verify-python-server-lock.py --dist-dir artifacts/publish/pypi",
         "name: publish-pypi",
-        "name: package-release-v0.3.4",
+        "name: package-release-v0.3.5",
         'SOURCE_DATE_EPOCH: "315532800"',
-        "NuGet/login@8d196754b4036150537f80ac539e15c2f1028841",
         "pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086",
         "skip-existing: true",
         "Verify public package availability",
@@ -151,12 +153,6 @@ def main() -> int:
         errors.append(f"{FIRST_COHORT_PUBLISH_WORKFLOW} must not have an automatic push trigger")
     for label in (
         "NuGet push",
-        "registry or release publishing action",
-    ):
-        pattern = PUBLISH_PATTERNS[label]
-        if not pattern.search(publisher):
-            errors.append(f"{FIRST_COHORT_PUBLISH_WORKFLOW} is missing expected {label}")
-    for label in (
         "JavaScript package publish",
         "Docker push",
         "OCI or Helm push",
@@ -164,7 +160,7 @@ def main() -> int:
     ):
         if PUBLISH_PATTERNS[label].search(publisher):
             errors.append(
-                f"{FIRST_COHORT_PUBLISH_WORKFLOW} may publish only the reviewed NuGet and PyPI packages, not {label}"
+                f"{FIRST_COHORT_PUBLISH_WORKFLOW} may publish only the reviewed Python runtime, not {label}"
             )
     if re.search(
         r"VYRAL_ENABLE_AUTOMATED_WORKFLOWS\s*[:=]\s*['\"]?true\b",

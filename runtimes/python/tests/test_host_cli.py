@@ -291,7 +291,7 @@ class HostCliTests(unittest.TestCase):
             "rootPath": "/tmp/vyral-demo",
             "topology": "local-single-node",
             "runtime": {
-                "version": "0.1.4",
+                "version": "0.1.5",
                 "contractVersion": "0.3.0",
                 "maturity": "prototype",
                 "fullLocalReady": False,
@@ -331,7 +331,7 @@ class HostCliTests(unittest.TestCase):
             "rootPath": "/tmp/vyral-demo",
             "topology": "local-single-node",
             "runtime": {
-                "version": "0.1.4",
+                "version": "0.1.5",
                 "contractVersion": "0.3.0",
                 "maturity": "prototype",
                 "fullLocalReady": False,

@@ -98,17 +98,13 @@ The version lines and maturity promises are defined in the [stability policy](..
 The exact currently authorized package cohort is recorded in
 [`packaging/publication-cohort.json`](../../packaging/publication-cohort.json).
 The manual [`Publish package release`](../../.github/workflows/publish-first-cohort.yml)
-workflow is the only source path allowed to publish that cohort. Its filename is retained because
-NuGet and PyPI trusted-publisher identities include the workflow filename. It accepts only the
-reviewed `v0.3.4` package patch, and before packaging requires a GitHub-verified signed
-annotated tag at current `main` plus a successful canonical Release Integrity
-push run for that commit. Each registry job uses its own protected environment
-and least-privilege identity. It has no automatic trigger. The patch publishes
-`Vyral.Abstractions` and `Vyral.Local` `0.3.4` and the Python runtime `0.1.4`.
-Updated HTTP SDK archives are attached to the GitHub release. The JavaScript
-SDK source is `vyral-client@0.3.4`; npm registry publication is deferred. Execution registry packages
-remain unchanged. The lightweight Python HTTP SDK source is versioned `0.3.4`
-and packaged for GitHub release use; its PyPI distribution remains outside the cohort.
+workflow authorizes the reviewed `v0.3.5` release. It requires a GitHub-verified
+signed annotated tag at current `main` and a successful canonical Release
+Integrity push run for that exact commit. The PyPI job publishes `vyral` `0.1.5`
+through the protected `publish-pypi` environment. The GitHub release attaches
+JavaScript and lightweight Python HTTP SDK archives at `0.3.5`. JavaScript
+registry delivery uses the separate npm stage below. The lightweight Python SDK
+is distributed as a GitHub release asset. Core NuGet stays at `0.3.4`.
 
 The server's `0.3.1` security correction is a deliberately separate,
 container-only delivery: [`packaging/container-security-release.json`](../../packaging/container-security-release.json)
@@ -131,29 +127,21 @@ hosted-worker entrypoint remains preview and hosts only
 [Ubuntu's December glibc fix](https://ubuntu.com/security/notices/USN-9730-1) and the
 [provider-job replay correction](https://github.com/Univeracity/vyral/pull/205).
 
-Before dispatching it, configure the exact publisher tuple in the cohort
-manifest at each trusted registry: `Univeracity/vyral`, workflow file
-`publish-first-cohort.yml`, and its named environment. NuGet and PyPI use
-GitHub Actions OIDC trusted publishing; NuGet additionally needs the
-`NUGET_USERNAME` environment variable for its short-lived-key exchange. The separate
-container workflow uses only the repository-scoped `GITHUB_TOKEN` with
-`packages: write`. npm remains outside this registry patch. Before its deferred
-publication, configure a trusted publisher for `vyral-client` using
-`Univeracity/vyral`, workflow filename `publish-first-cohort.yml`, environment
-`publish-npm`, with staging permission. This tuple is a setup requirement,
-not a claim that npm currently accepts this repository as a publisher.
+The PyPI trusted publisher must match the tuple in the cohort manifest.
+The container workflow uses the repository-scoped `GITHUB_TOKEN` with
+`packages: write`. The npm trusted publisher for `vyral-client` must match
+`Univeracity/vyral`, `publish-first-cohort.yml`, and `publish-npm`, with staging
+permission.
 
 ### Staging the JavaScript client
 
 After configuring the `vyral-client` npm trusted publisher for
 `Univeracity/vyral`, workflow `publish-first-cohort.yml`, environment
 `publish-npm`, manually dispatch that workflow from `main` with
-`npm_stage_only=true` and confirmation enabled. The existing `release_tag`
-input applies only to the NuGet/PyPI path and is not used for staging.
-Staging requires a successful canonical Release Integrity push run for the
-exact current main commit. It validates and packs `vyral-client@0.3.4`, records
-the tarball digest and stages those bytes using OIDC. The other registries are
-skipped. It never approves the stage or directly publishes an npm version.
+`npm_stage_only=true`, `release_tag=v0.3.5`, and confirmation enabled. Staging
+requires the verified signed tag and a successful canonical Release Integrity
+push run for the exact current main commit. It stages the tested
+`vyral-client@0.3.5` archive from that run using OIDC and records its digest. Approval is a separate interactive action.
 
 Review the staged package in npm or with `npm stage view <stage-id>` and
 `npm stage download <stage-id>`. Approve with `npm stage approve <stage-id>`
@@ -165,12 +153,8 @@ recreate expired trust if necessary. See the official
 [staging guide](https://docs.npmjs.com/staged-publishing/) and
 [trusted publishing guide](https://docs.npmjs.com/trusted-publishers/).
 
-This staging path leaves the existing package cohort unchanged. Its npm
-registry-publication exclusion still prevents that cohort from directly
-publishing npm; separate interactive approval is the release decision.
-This source authorization is not a claim that any package is
-already available: absent registry trust or an environment approval, the manual
-job fails closed and publishes nothing.
+The protected job stages the exact tested JavaScript SDK archive.
+Interactive approval makes the staged version available in the npm registry.
 
 Prepare release notes before the dispatch and publish the GitHub release only
 after every authorized registry job has succeeded. The separate Python HTTP client (`vyral-client`), provider-specific packages,
