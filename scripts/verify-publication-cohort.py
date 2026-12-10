@@ -6,42 +6,26 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import re
-import xml.etree.ElementTree as ElementTree
 
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "packaging" / "publication-cohort.json"
 EXPECTED = (
     (
-        "nuget",
-        "Vyral.Abstractions",
-        "0.3.4",
-        "src/Vyral.Abstractions/Vyral.Abstractions.csproj",
-        "publish-nuget",
-        "public",
-    ),
-    (
-        "nuget",
-        "Vyral.Local",
-        "0.3.4",
-        "src/Vyral.Local/Vyral.Local.csproj",
-        "publish-nuget",
-        "public",
-    ),
-    (
         "pypi",
         "vyral",
-        "0.1.4",
+        "0.1.5",
         "runtimes/python/pyproject.toml",
         "publish-pypi",
         "prototype",
     ),
 )
 UNCHANGED = (
+    "Vyral.Abstractions 0.3.4",
+    "Vyral.Local 0.3.4",
     "Vyral.Primitives 0.2.0",
     "Vyral.Execution 0.2.0",
     "Vyral.Execution.Local 0.2.0",
-    "npm vyral-client 0.3.0",
 )
 EXCLUDED = {
     "cloud-provider packages",
@@ -54,22 +38,15 @@ EXCLUDED = {
 }
 AUTHORIZATION = {
     "mode": "manual-protected-environment",
-    "releaseTag": "v0.3.4",
+    "releaseTag": "v0.3.5",
     "workflow": ".github/workflows/publish-first-cohort.yml",
     "requirements": (
         "a GitHub-verified signed annotated release tag that resolves to current main",
         "a successful canonical Release Integrity push run for that exact commit",
-        "the exact NuGet and PyPI registry trusted-publisher relationships",
-        "a manual dispatch from main through the named protected environments",
+        "the exact PyPI registry trusted-publisher relationship",
+        "a manual dispatch from main through the protected publish-pypi environment",
     ),
     "publishers": (
-        (
-            "nuget",
-            "https://api.nuget.org/v3/index.json",
-            "publish-first-cohort.yml",
-            "publish-nuget",
-            "GitHub Actions OIDC trusted publishing",
-        ),
         (
             "pypi",
             "https://upload.pypi.org/legacy/",
@@ -81,26 +58,6 @@ AUTHORIZATION = {
 }
 
 
-def _dotnet_identity(path: Path) -> tuple[str, str]:
-    project = ElementTree.parse(path).getroot()
-    package_id = next(
-        (element.text for element in project.iter("PackageId") if element.text),
-        path.stem,
-    )
-    version = next(
-        (element.text for element in project.iter("PackageVersion") if element.text),
-        None,
-    )
-    if version is None:
-        version = next(
-            (element.text for element in project.iter("Version") if element.text),
-            None,
-        )
-    if not package_id or not version:
-        raise SystemExit(f"Unable to resolve NuGet identity for {path}.")
-    return package_id, version
-
-
 def _python_identity(path: Path) -> tuple[str, str]:
     content = path.read_text(encoding="utf-8")
     name = re.search(r'^name\s*=\s*"([^"]+)"', content, re.MULTILINE)
@@ -108,17 +65,6 @@ def _python_identity(path: Path) -> tuple[str, str]:
     if name is None or version is None:
         raise SystemExit(f"Unable to resolve Python identity for {path}.")
     return name.group(1), version.group(1)
-
-
-def _source_identity(ecosystem: str, source: Path) -> tuple[str, str]:
-    if ecosystem == "nuget":
-        return _dotnet_identity(source)
-    if ecosystem == "pypi":
-        return _python_identity(source)
-    if ecosystem == "npm":
-        package = json.loads(source.read_text(encoding="utf-8"))
-        return package["name"], package["version"]
-    raise SystemExit(f"Unsupported publication ecosystem: {ecosystem}")
 
 
 def main() -> int:
@@ -183,11 +129,11 @@ def main() -> int:
     if actual_publishers != AUTHORIZATION["publishers"]:
         raise SystemExit("Package release registry-publisher boundary changed.")
 
-    for ecosystem, name, version, relative, _environment, _maturity in EXPECTED:
+    for _ecosystem, name, version, relative, _environment, _maturity in EXPECTED:
         source = ROOT / relative
         if not source.is_file():
             raise SystemExit(f"Publication source is missing: {relative}")
-        if _source_identity(ecosystem, source) != (name, version):
+        if _python_identity(source) != (name, version):
             raise SystemExit(f"Publication identity drift for {relative}.")
 
     print(

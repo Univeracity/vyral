@@ -3,35 +3,20 @@
   "publicationAuthorized": true,
   "artifacts": [
     {
-      "ecosystem": "nuget",
-      "name": "Vyral.Abstractions",
-      "version": "0.3.4",
-      "source": "src/Vyral.Abstractions/Vyral.Abstractions.csproj",
-      "environment": "publish-nuget",
-      "maturity": "public"
-    },
-    {
-      "ecosystem": "nuget",
-      "name": "Vyral.Local",
-      "version": "0.3.4",
-      "source": "src/Vyral.Local/Vyral.Local.csproj",
-      "environment": "publish-nuget",
-      "maturity": "public"
-    },
-    {
       "ecosystem": "pypi",
       "name": "vyral",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "source": "runtimes/python/pyproject.toml",
       "environment": "publish-pypi",
       "maturity": "prototype"
     }
   ],
   "unchangedArtifacts": [
+    "Vyral.Abstractions 0.3.4",
+    "Vyral.Local 0.3.4",
     "Vyral.Primitives 0.2.0",
     "Vyral.Execution 0.2.0",
-    "Vyral.Execution.Local 0.2.0",
-    "npm vyral-client 0.3.0"
+    "Vyral.Execution.Local 0.2.0"
   ],
   "excludedFromRelease": [
     "cloud-provider packages",
@@ -44,22 +29,15 @@
   ],
   "authorization": {
     "mode": "manual-protected-environment",
-    "releaseTag": "v0.3.4",
+    "releaseTag": "v0.3.5",
     "workflow": ".github/workflows/publish-first-cohort.yml",
     "requirements": [
       "a GitHub-verified signed annotated release tag that resolves to current main",
       "a successful canonical Release Integrity push run for that exact commit",
-      "the exact NuGet and PyPI registry trusted-publisher relationships",
-      "a manual dispatch from main through the named protected environments"
+      "the exact PyPI registry trusted-publisher relationship",
+      "a manual dispatch from main through the protected publish-pypi environment"
     ],
     "publishers": [
-      {
-        "ecosystem": "nuget",
-        "registry": "https://api.nuget.org/v3/index.json",
-        "workflowFile": "publish-first-cohort.yml",
-        "environment": "publish-nuget",
-        "authentication": "GitHub Actions OIDC trusted publishing"
-      },
       {
         "ecosystem": "pypi",
         "registry": "https://upload.pypi.org/legacy/",
@@ -69,5 +47,5 @@
       }
     ]
   },
-  "authorizationBoundary": "This reviewed authorization permits only the listed package patch through the named manual workflow. It excludes unchanged execution packages, npm registry publication, the Python HTTP client registry distribution, provider packages, and container publication. Updated HTTP SDK archives may be attached to the GitHub release; npm trusted-publisher setup and registry delivery are deferred."
+  "authorizationBoundary": "The manual package release publishes the listed Python runtime to PyPI. The GitHub release carries updated HTTP SDK archives. The separate npm staging job sends the JavaScript SDK for interactive review and approval."
 }
