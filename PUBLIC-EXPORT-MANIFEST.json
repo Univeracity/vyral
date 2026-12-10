@@ -1,5 +1,5 @@
 {
-  "fileCount": 1041,
+  "fileCount": 1065,
   "files": [
     {
       "mode": "644",
@@ -59,12 +59,12 @@
     {
       "mode": "644",
       "path": ".github/workflows/aws-live-qualification.yml",
-      "sha256": "343ab54d9d6cf449120430ee31b04eeac25ffefc85655a4f1bee4b2025d78641"
+      "sha256": "20c4948cf10fca8937bbe41b85ea47d6e523dfcede81785ef6ef7e7544fc892d"
     },
     {
       "mode": "644",
       "path": ".github/workflows/azure-live-qualification.yml",
-      "sha256": "8ed909a32f756639cbc83e8816f1c77faf5e98694ec9b56f04c1066e20177091"
+      "sha256": "003d5d287745841ea61bd5a85752c78cc486721f4009f33e79e420cfa514b452"
     },
     {
       "mode": "644",
@@ -74,17 +74,17 @@
     {
       "mode": "644",
       "path": ".github/workflows/ci.yml",
-      "sha256": "d4095eacc516a70976ede1a688eabc91c433a3ac2908cb0f58a077cbb4ee9ddf"
+      "sha256": "5f6a09b5acadaca8fd3cc6a8d9cec9f88a99be4fa9c7905d195e28098e9bfafe"
     },
     {
       "mode": "644",
       "path": ".github/workflows/codeql.yml",
-      "sha256": "e6b6358d3497564751ae9b7a4d662c6b161470af7a3e11adad8e2fcb6f7ece42"
+      "sha256": "6d2f0a4d0d4ba7ff64f873f23b528f20b9f0c93f9e9963c8f4fdf4c196e93327"
     },
     {
       "mode": "644",
       "path": ".github/workflows/container-security.yml",
-      "sha256": "13c71e7f26655fe9a117a8ce308601e7c26d882236f928bb3f265d810194e2b8"
+      "sha256": "133f597ed84edd77ce4df706b0b135b64077c8ec6c78448129751cb900b37853"
     },
     {
       "mode": "644",
@@ -94,7 +94,7 @@
     {
       "mode": "644",
       "path": ".github/workflows/execution-runtime-consumer.yml",
-      "sha256": "d2f374914b69ad3234ebcee6f4889daef3db83d97381a39506efdadd800b616f"
+      "sha256": "c999c063dd318da4e1ef4090152f867ef451387d6b8c321d9bceac12a09225be"
     },
     {
       "mode": "644",
@@ -114,22 +114,22 @@
     {
       "mode": "644",
       "path": ".github/workflows/publish-first-cohort.yml",
-      "sha256": "58bddccdbb964ac6a145acc1d7f19e56876541712b37ec474c94b5608f657dd7"
+      "sha256": "54a5541c3b08d0632ebf106212b9142c00ca1709c8729f86ef9ee4a9ca2830dd"
     },
     {
       "mode": "644",
       "path": ".github/workflows/publish-worker-container.yml",
-      "sha256": "9210dac5fd768b69dab0f580d75a3a93189f623dd0be53b7ee3b44590132b93c"
+      "sha256": "887aa0f6ec4056048e1b7fe082f0b64afd1a12306d58a1efe3606db6f64b8cd7"
     },
     {
       "mode": "644",
       "path": ".github/workflows/python-runtime-qualification.yml",
-      "sha256": "0175b2fcecbc03e5fda310847ec5be0e24d0521fb2110d7e011d394eaefb2be6"
+      "sha256": "ec3f1be2bb448a6f923265550b12cb9bbf6519b09fb989b6435266535652736a"
     },
     {
       "mode": "644",
       "path": ".github/workflows/release-integrity.yml",
-      "sha256": "6f221c39ffff638c5e368b864f15949326aad71ae645141e38e326127365114c"
+      "sha256": "e766fa9c0791f60b1470a801829c4f69b83a0d28d94edc33f596ee658077f0a6"
     },
     {
       "mode": "644",
@@ -144,7 +144,7 @@
     {
       "mode": "644",
       "path": ".gitignore",
-      "sha256": "2b091f1a8237a2edea8b7300e8c3292ed243fd1e5e363917d3e9ac268990c304"
+      "sha256": "826939c4edafaa8ede7b3de57ad31d2f14572027c766ad1fe1b2e026f57b9978"
     },
     {
       "mode": "644",
@@ -164,7 +164,7 @@
     {
       "mode": "644",
       "path": "Dockerfile",
-      "sha256": "0003709c92876751f61b3400da4c492276c7f1584796b260c6c3515a7e7afdcb"
+      "sha256": "20ac663efc78377623ee65e2a120b697baeac8834b7aa684af1c4cca2b116623"
     },
     {
       "mode": "644",
@@ -174,7 +174,7 @@
     {
       "mode": "644",
       "path": "README.md",
-      "sha256": "232959202c77b578e30089c427c64ef95517213a1e9ea3b78cc45871e96b3f3b"
+      "sha256": "65b5a930554b77953ef9ff8148ad4db1c6d482ba2f681551b1d0a689bebf4a10"
     },
     {
       "mode": "644",
@@ -269,7 +269,7 @@
     {
       "mode": "644",
       "path": "clients/javascript/src/index.d.ts",
-      "sha256": "43b145184f1f199c4e260c1ff2e14b5d05b7de5098a4a843901dea1ec0a316ee"
+      "sha256": "9764246edf60e44d17d40893888a884f13ca4e9f446428ce06e792d595cdaf53"
     },
     {
       "mode": "644",
@@ -339,7 +339,7 @@
     {
       "mode": "644",
       "path": "clients/python/src/vyral_client/contracts.py",
-      "sha256": "de328b2c9571d0a848cfb15be37e2c21051c847f5fdc636a4007c4c9d817af2c"
+      "sha256": "4d3c833679af638e01b474d2ebd57c9eb9a06eadb18aa8ebbfb8d210bf4495f1"
     },
     {
       "mode": "644",
@@ -360,6 +360,36 @@
       "mode": "644",
       "path": "clients/python/tests/typecheck_consumer.py",
       "sha256": "4acc67f262091b812a280a9c76f6be0fd77f7fd8832e13cc03430c4f351a8717"
+    },
+    {
+      "mode": "644",
+      "path": "conformance/ai-decision-ledger/v1/entry.json",
+      "sha256": "f3aa3d389c3c77e5131a7e6b0602b0f19a3cc53902e667ea5a053b63034c870a"
+    },
+    {
+      "mode": "644",
+      "path": "conformance/ai-decision-ledger/v1/manifest.json",
+      "sha256": "3bbff392da931ec09ac5aa36826c576bdb797a91dcf3baa93ef7e102094dd4ca"
+    },
+    {
+      "mode": "644",
+      "path": "conformance/ai-decision/v1/manifest.json",
+      "sha256": "271f3b4e672f3b319f150435d647cd1dd19308366b0145610b63e4f287093842"
+    },
+    {
+      "mode": "644",
+      "path": "conformance/ai-decision/v1/policy.json",
+      "sha256": "420a59b2a94bbf50c0f89368a9192264aaaf980496385aa2b8b30dc8d54bb0b6"
+    },
+    {
+      "mode": "644",
+      "path": "conformance/ai-decision/v1/provider-result.json",
+      "sha256": "a121a60630ddbe9f1c68adf21c8054b8ebbe7176aaf2ef63c39b901c652b6096"
+    },
+    {
+      "mode": "644",
+      "path": "conformance/ai-decision/v1/receipt.json",
+      "sha256": "1d3cbeb97dd319a3666f633399a16496f66304e07793d8182797b217ee63860e"
     },
     {
       "mode": "644",
@@ -479,7 +509,7 @@
     {
       "mode": "644",
       "path": "contracts/schemas/vyral-public.schema.json",
-      "sha256": "37c9584b5bc08e67cfb89685f1e7846c83869af3b58b0c7959645b300244fd24"
+      "sha256": "a21c91a9da7ce2ce189aa5490602bd830fa3f686655ad3208b465c8fc30f5750"
     },
     {
       "mode": "644",
@@ -654,7 +684,7 @@
     {
       "mode": "644",
       "path": "docs/README.md",
-      "sha256": "c2fe302659fbd7e2d80892f5797c01f048e626ca9cf5c3b6e87e5bc8eb90d4fc"
+      "sha256": "a4c30a37a7d4eb2d29473ba413b9d94ad53da40ace35b06ae818d7efb133aa23"
     },
     {
       "mode": "644",
@@ -670,6 +700,11 @@
       "mode": "644",
       "path": "docs/assets/vyral-portability-proof.png",
       "sha256": "0ed72330abbcb57c7b4e64ad77517608c97767b954925c3aa197256eff5b3895"
+    },
+    {
+      "mode": "644",
+      "path": "docs/concepts/ai-decisions.md",
+      "sha256": "a344c4b466c0a1e95b20f1bfeab91dc0d50889df9f9004d82104df4b7880fd41"
     },
     {
       "mode": "644",
@@ -729,7 +764,7 @@
     {
       "mode": "644",
       "path": "docs/maintainers/releasing.md",
-      "sha256": "e37aee5a550fc65707d31da4de6115f6124dfd5e5b515ccc8ef24b1c02168e19"
+      "sha256": "c855ad09ee71da061ef1a826ba187b70955d602b2b27995b4f669cc7bc87613b"
     },
     {
       "mode": "644",
@@ -754,7 +789,7 @@
     {
       "mode": "644",
       "path": "docs/reference/stability.md",
-      "sha256": "8a9b9c2c5e2e90a0bcc3e4fc69298cf80179ed4804f550dc292a7b920fb5a553"
+      "sha256": "8bf6dc6cafd6b37b6223c66c6cc0aab4aeb2086607d0cc5c80f27b2f7af47ee1"
     },
     {
       "mode": "644",
@@ -785,6 +820,11 @@
       "mode": "644",
       "path": "examples/python/canonical_store_cutover.py",
       "sha256": "5d3080b22dccf6dda10526e7a3dffe22a29723be4aaf637ec278c67ca9a990c4"
+    },
+    {
+      "mode": "644",
+      "path": "examples/python/catalog_decision.py",
+      "sha256": "f25c43711df63f96bae05422db0b29a3c992c6bf784a33b6fd732c6bb3f43ced"
     },
     {
       "mode": "644",
@@ -839,7 +879,7 @@
     {
       "mode": "644",
       "path": "packaging/worker-container-release.json",
-      "sha256": "add33e915307ec4523bc83c03f46a14adf05f57043afa75c949f6b575a290fc6"
+      "sha256": "2af095a4deb97ca2cf597b7a3c43a5e13f8acd056f018e7ec400b627cfa341b5"
     },
     {
       "mode": "644",
@@ -884,7 +924,7 @@
     {
       "mode": "644",
       "path": "runtimes/python/README.md",
-      "sha256": "3f0116b21fc64fec97a22ad77a1856dece96f236845c846710d1f30bd37b17f4"
+      "sha256": "bd0f8eba4d94449f89767671e1ec5ee09570b140cd9ff450cd7105c863c72a33"
     },
     {
       "mode": "644",
@@ -919,7 +959,7 @@
     {
       "mode": "644",
       "path": "runtimes/python/src/vyral_runtime/__init__.py",
-      "sha256": "9ca26a387622efdf3db5965b5845a962e428f8eb63b9f9a47f6a017fa744dfe2"
+      "sha256": "e1f0bf5266b27182f946e1cdc456f6fdb3e4f585534875afe42ee5d26c99e2d5"
     },
     {
       "mode": "644",
@@ -930,6 +970,36 @@
       "mode": "644",
       "path": "runtimes/python/src/vyral_runtime/_conformance/__init__.py",
       "sha256": "e483df09a548847a0800f8a226f35cf13b1090f47fe37a0b07daa1e28081c960"
+    },
+    {
+      "mode": "644",
+      "path": "runtimes/python/src/vyral_runtime/_conformance/ai-decision-ledger/v1/entry.json",
+      "sha256": "f3aa3d389c3c77e5131a7e6b0602b0f19a3cc53902e667ea5a053b63034c870a"
+    },
+    {
+      "mode": "644",
+      "path": "runtimes/python/src/vyral_runtime/_conformance/ai-decision-ledger/v1/manifest.json",
+      "sha256": "3bbff392da931ec09ac5aa36826c576bdb797a91dcf3baa93ef7e102094dd4ca"
+    },
+    {
+      "mode": "644",
+      "path": "runtimes/python/src/vyral_runtime/_conformance/ai-decision/v1/manifest.json",
+      "sha256": "271f3b4e672f3b319f150435d647cd1dd19308366b0145610b63e4f287093842"
+    },
+    {
+      "mode": "644",
+      "path": "runtimes/python/src/vyral_runtime/_conformance/ai-decision/v1/policy.json",
+      "sha256": "420a59b2a94bbf50c0f89368a9192264aaaf980496385aa2b8b30dc8d54bb0b6"
+    },
+    {
+      "mode": "644",
+      "path": "runtimes/python/src/vyral_runtime/_conformance/ai-decision/v1/provider-result.json",
+      "sha256": "a121a60630ddbe9f1c68adf21c8054b8ebbe7176aaf2ef63c39b901c652b6096"
+    },
+    {
+      "mode": "644",
+      "path": "runtimes/python/src/vyral_runtime/_conformance/ai-decision/v1/receipt.json",
+      "sha256": "1d3cbeb97dd319a3666f633399a16496f66304e07793d8182797b217ee63860e"
     },
     {
       "mode": "644",
@@ -1039,12 +1109,12 @@
     {
       "mode": "644",
       "path": "runtimes/python/src/vyral_runtime/_contracts/vyral-public.schema.json",
-      "sha256": "37c9584b5bc08e67cfb89685f1e7846c83869af3b58b0c7959645b300244fd24"
+      "sha256": "a21c91a9da7ce2ce189aa5490602bd830fa3f686655ad3208b465c8fc30f5750"
     },
     {
       "mode": "644",
       "path": "runtimes/python/src/vyral_runtime/_contracts/vyral.openapi.json",
-      "sha256": "5c9c9daad9ee28308ae11bebfc3db9e60e9932264bad2c77720d2aac2118ddd9"
+      "sha256": "e83e681137a0dce6db1c9464cbd1bec66118ae3b7715b19171236b7629945bdc"
     },
     {
       "mode": "644",
@@ -1110,6 +1180,16 @@
       "mode": "644",
       "path": "runtimes/python/src/vyral_runtime/contracts.py",
       "sha256": "97129296a721ba7bf17b85e07e100c305c4e1a6e1cd307ada8d715ed6bd9a6e8"
+    },
+    {
+      "mode": "644",
+      "path": "runtimes/python/src/vyral_runtime/decision_ledger.py",
+      "sha256": "ee943abb2539e9fa5808988e8a2fc42b3c293c58361c549cb0897f9a33265bec"
+    },
+    {
+      "mode": "644",
+      "path": "runtimes/python/src/vyral_runtime/decisions.py",
+      "sha256": "92899144112fd9acf45a43c62b58adaf28b2d7fc16480d867cc984350cb1a761"
     },
     {
       "mode": "644",
@@ -1239,7 +1319,7 @@
     {
       "mode": "644",
       "path": "runtimes/python/src/vyral_runtime/host/cli.py",
-      "sha256": "2fbd664ba87dc54749bf522b321df356727cc6d4c7ffa75fd50332f2c9e716e5"
+      "sha256": "96fe04bd08ef3f0fd3ef78b4259ccddf121c9524346acea1e01e4297c9317b3d"
     },
     {
       "mode": "644",
@@ -1448,6 +1528,16 @@
     },
     {
       "mode": "644",
+      "path": "runtimes/python/tests/test_decision_ledger.py",
+      "sha256": "cc0b4b694b6dd6cf158df6f93f52d248de884bd382eaf039737bb5e40dda6f70"
+    },
+    {
+      "mode": "644",
+      "path": "runtimes/python/tests/test_decisions.py",
+      "sha256": "5b124d0644cf5ffe2c6d152ce1f36684ca4e1970e0d7ee341c5201cea0a9eda5"
+    },
+    {
+      "mode": "644",
       "path": "runtimes/python/tests/test_embeddings.py",
       "sha256": "deed7c18e1e1abd4d4bfd4bb3e4f94e14b5607c19145e848da1ae6ea70988f7b"
     },
@@ -1479,7 +1569,7 @@
     {
       "mode": "644",
       "path": "runtimes/python/tests/test_host_cli.py",
-      "sha256": "085de71cc9a9af6ba559be8c5d751613963e2ddcb940a52f965f903be80c069e"
+      "sha256": "79b0a5c25d00f65e4d6fc8637ebdeda532c920f1678ae8b6ea0f41d2d01ae20e"
     },
     {
       "mode": "644",
@@ -1549,7 +1639,7 @@
     {
       "mode": "644",
       "path": "runtimes/python/tests/test_runtime.py",
-      "sha256": "e552e18a33887af571b1e0465d72b6f08ba36743c838a6e3132638e3958e676a"
+      "sha256": "a31f17fba63b51211195c1c6f2f18ddb37a22a900bbe30641ee43c719992e374"
     },
     {
       "mode": "644",
@@ -1764,7 +1854,7 @@
     {
       "mode": "755",
       "path": "scripts/export-public-tree.py",
-      "sha256": "eb159bca1b2268f3cb44a8d037f05f5f27dafff1d10e0b7fa6d6cf7caa5f7769"
+      "sha256": "c0a40b92ab3b00b7eee8b3cbcdcd923f975ce6bd29c90305fa9359cf816c57db"
     },
     {
       "mode": "755",
@@ -1790,6 +1880,11 @@
       "mode": "644",
       "path": "scripts/mcp-wire-proxy.py",
       "sha256": "4bb1ac4aa4a84f1a9258c01663ec0c63f95e8ad83b95b0700aeb3e71825655df"
+    },
+    {
+      "mode": "644",
+      "path": "scripts/patch-chiseled-libc.sh",
+      "sha256": "c635613716bbfa30f225c6f673b8871e2d475da9578f6f7c67229a4f8f55b2df"
     },
     {
       "mode": "755",
@@ -1869,7 +1964,7 @@
     {
       "mode": "755",
       "path": "scripts/sync-python-runtime-contracts.py",
-      "sha256": "29bd02ecabd313b8bb3723f2a20b404f7edbdb6038cfb37fa015b7a939163d23"
+      "sha256": "766f8ed50702a7deab7130f465f22b56dd429cbb3c6c9809a3bc78baf0ae656a"
     },
     {
       "mode": "644",
@@ -2169,7 +2264,7 @@
     {
       "mode": "644",
       "path": "scripts/verify-publication-policy.py",
-      "sha256": "2f40cb7a98f469700d710f040ed40efb1f2cc7b09676b9733b74b1f00f46c1d0"
+      "sha256": "93d43db848a47b18680acf5c887468234b3bb3141322a4dc65cbbcc168aace0c"
     },
     {
       "mode": "755",
@@ -2204,7 +2299,7 @@
     {
       "mode": "755",
       "path": "scripts/verify-python-runtime-install.py",
-      "sha256": "d885596f3ec90788c12aa70c6a6ecf02a83123df7fd60d919fbcd28cdf048101"
+      "sha256": "76dba6569cb6c862e8a98ffc4a773ba289b0933ef29b9559f4702ae0a787a2ec"
     },
     {
       "mode": "755",
@@ -2229,7 +2324,7 @@
     {
       "mode": "755",
       "path": "scripts/verify-python-runtime.sh",
-      "sha256": "6e8b3b3a38fc4ee40f295833d1f95d2eb1cc751e175195e1a002a9e8d8905c20"
+      "sha256": "d3e506cf061b35d48bcc34ce661dcc9442053478ef2c0be79df7512c2d0f1585"
     },
     {
       "mode": "644",
@@ -2264,12 +2359,12 @@
     {
       "mode": "755",
       "path": "scripts/verify-version-policy.py",
-      "sha256": "374e11f0d64c07c4547233358529a5f825908e02485bc1520e70b9e34f89d0ce"
+      "sha256": "cfd212028c74a5bdcc49cb037487a0a0d7356cb522a6a1df0b361e015aa12f26"
     },
     {
       "mode": "755",
       "path": "scripts/verify-worker-container-release.py",
-      "sha256": "7f2cbbffa9547b2c45ed36847b4c8f95cfcc03321e840fef3f2a1ba6522b6974"
+      "sha256": "2835042f63c196b298ae871e3e8231c044d7089c1ff1aab395978acf06875c20"
     },
     {
       "mode": "755",
@@ -3623,6 +3718,11 @@
     },
     {
       "mode": "644",
+      "path": "src/Vyral.Providers.Abstractions/AiDecisionModels.cs",
+      "sha256": "72cc0016e45e0332c5fc62e2e3babda8990556b45fe2b9f4452ebfd1b2fc04a2"
+    },
+    {
+      "mode": "644",
       "path": "src/Vyral.Providers.Abstractions/AiJudgeModels.cs",
       "sha256": "899ee8bad60e03f35e1477d1ff9488154f829fac10b16170f3b3b3ee1dea357e"
     },
@@ -3779,7 +3879,7 @@
     {
       "mode": "644",
       "path": "src/Vyral.Providers.Abstractions/ProviderRunJob.cs",
-      "sha256": "1cfc450c9ec4103643f4a40fa421b4be910ec2368845e01343d22304f769aa73"
+      "sha256": "c1de3066e747117ddc94dffc8b9f218f58039654f24aa7d71e4b82ddd4d650ad"
     },
     {
       "mode": "644",
@@ -3789,17 +3889,17 @@
     {
       "mode": "644",
       "path": "src/Vyral.Providers.Abstractions/ProviderRunRequest.cs",
-      "sha256": "56b10aa9ec5f1d002a52a0add9d50cce0d745c1f62a7baacc54eb9321db095e8"
+      "sha256": "a83b34ad8900d111705bf214c72cc0835d2fc62dece753255f30006a14b74303"
     },
     {
       "mode": "644",
       "path": "src/Vyral.Providers.Abstractions/ProviderRunRequests.cs",
-      "sha256": "a4435a32ea1f52de90ed6391123500e7a22f8df6c54145777a005cd08769a71d"
+      "sha256": "a5fbdc60db3d80eccc456dddd5c5de8576643fd71f0692b50a24ae0e8c25cdd8"
     },
     {
       "mode": "644",
       "path": "src/Vyral.Providers.Abstractions/ProviderRunResult.cs",
-      "sha256": "52742d9184ae9193d50e7b29ba2440f54657247925f28cc6c50e689f03164858"
+      "sha256": "f6f4a6bd1a1c0d6dd603ed1458ec2c5b45b854552e5f8c302f13cc7a2e62f95e"
     },
     {
       "mode": "644",
@@ -4114,7 +4214,7 @@
     {
       "mode": "644",
       "path": "src/Vyral.Server/ExecutionRuntimeProviderRunJobAdapter.cs",
-      "sha256": "0b3ff9046dd5eeb1104f946a7164ab6ea84fcc48a315b1cfd15fd3222fe73afc"
+      "sha256": "e39d52bd877f493c17ef1000ebc432482475cda3d0f0dbb0f36f3d7d692c8f00"
     },
     {
       "mode": "644",
@@ -4139,7 +4239,7 @@
     {
       "mode": "644",
       "path": "src/Vyral.Server/Program.cs",
-      "sha256": "247e8157f87ec1074a0f17de5a633d9c2852e6ee1d15f6ba04be43e632d93a73"
+      "sha256": "3b8ef850231d224efb7565263f78ea34f2c160563809961f80455e30f19e039a"
     },
     {
       "mode": "644",
@@ -4164,7 +4264,7 @@
     {
       "mode": "644",
       "path": "src/Vyral.Server/ProviderRunGuard.cs",
-      "sha256": "c9a35277f43f25331ee998c49a512749066a915d579961da080160877f3439db"
+      "sha256": "ebb8f8e95affe385afdd1f9bd66a20626b7757b6dd41fa39ac9fcf0b30cf7c0d"
     },
     {
       "mode": "644",
@@ -4174,7 +4274,7 @@
     {
       "mode": "644",
       "path": "src/Vyral.Server/ProviderRunJobStore.cs",
-      "sha256": "deab7f977a95f5df05c21bb288ae512243fe5bd383ea7aebbcdf5787ed606b15"
+      "sha256": "b4caa6ebf572648878b7fa8d1591f6eca5aac35c0e8aeb119b126749aeefde27"
     },
     {
       "mode": "644",
@@ -4249,7 +4349,7 @@
     {
       "mode": "644",
       "path": "src/Vyral.Server/contracts/vyral.openapi.json",
-      "sha256": "5c9c9daad9ee28308ae11bebfc3db9e60e9932264bad2c77720d2aac2118ddd9"
+      "sha256": "e83e681137a0dce6db1c9464cbd1bec66118ae3b7715b19171236b7629945bdc"
     },
     {
       "mode": "644",
@@ -4433,6 +4533,11 @@
     },
     {
       "mode": "644",
+      "path": "tests/Vyral.Tests.Conformance/AiDecisionPolicyConformanceTests.cs",
+      "sha256": "e902890d4258a8c382e79ee315305e7f251781a2a3396b50bdf7d42c9d403239"
+    },
+    {
+      "mode": "644",
       "path": "tests/Vyral.Tests.Conformance/AiJudgeProviderConformanceTests.cs",
       "sha256": "c9687a2b7ca271c25ebe6a876b93294fe554097e77833483398dfc4625e47c76"
     },
@@ -4523,6 +4628,16 @@
     },
     {
       "mode": "644",
+      "path": "tests/Vyral.Tests.Conformance/PortableAiDecisionGoldenFixtureTests.cs",
+      "sha256": "3fe1a2e8c94779983e1f82017364533c8692056f33586ccc68d5ee2ea6d60ab3"
+    },
+    {
+      "mode": "644",
+      "path": "tests/Vyral.Tests.Conformance/PortableAiDecisionLedgerGoldenFixtureTests.cs",
+      "sha256": "b53b7f4718b8ab72baffc22e19b0a0c805a151eac4d96de3870f4523f8128406"
+    },
+    {
+      "mode": "644",
       "path": "tests/Vyral.Tests.Conformance/PortableAiMeteringGoldenFixtureTests.cs",
       "sha256": "a0480d78d2c869f1449a1511051c2b3396ceceea4ed38a0df266ca0bd8345f36"
     },
@@ -4584,7 +4699,7 @@
     {
       "mode": "644",
       "path": "tests/Vyral.Tests.Conformance/Vyral.Tests.Conformance.csproj",
-      "sha256": "5f0db4345d9370b30179c414c6e8a1e00f1760f20678892dad9736bba4a4477f"
+      "sha256": "92b4c8463b42e7900c37bae9319ff2fa6ed6fd7ad8c79f2a42ea3082cf54067f"
     },
     {
       "mode": "644",
@@ -4818,6 +4933,11 @@
     },
     {
       "mode": "644",
+      "path": "tests/Vyral.Tests.Local/ProviderDecisionIntegrationTests.cs",
+      "sha256": "1f02c7b9859a0a09f5ded522e4f60b85a2a0423e89b09e2d26b7f035f5beca1e"
+    },
+    {
+      "mode": "644",
       "path": "tests/Vyral.Tests.Local/ProviderMeteringOptionsTests.cs",
       "sha256": "b1d0924392d44025597014c4d4d31b84612e6a0d0221fac197aeb9a104c27dbf"
     },
@@ -4849,7 +4969,7 @@
     {
       "mode": "644",
       "path": "tests/Vyral.Tests.Local/ServerWorkflowTests.cs",
-      "sha256": "017452c083dc8d4a7c533c57d5efad9eea168a2aad95416c036d163450c204b8"
+      "sha256": "fb27d85f7154349e22d54559fc4e760738be15f846b7ce8403766f5f23665a0b"
     },
     {
       "mode": "644",
@@ -5189,7 +5309,7 @@
     {
       "mode": "644",
       "path": "workers/execution-smoke-go/Dockerfile",
-      "sha256": "789770057a1b6e4d7692f1b00d84643b0835cd93f76fffafe131d603205e1a2a"
+      "sha256": "fdcb9bcae9248004b70e8e51b1d60581af474e510ce625120ee9a5535233eb02"
     },
     {
       "mode": "644",
@@ -5209,5 +5329,5 @@
   ],
   "schemaVersion": 1,
   "sourceDirty": false,
-  "treeSha256": "3c0fd0f66dae53c55cf8578dcde5d85064c3896b62d6c7677887ea231a3ca298"
+  "treeSha256": "fc5ccec17b4d0010fbcf7cb2efa1fca14faa1f102ce49256b243fb3025dbe519"
 }

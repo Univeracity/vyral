@@ -26,7 +26,7 @@ RUN --mount=from=runtime,target=/runtime,readonly \
 FROM runtime
 COPY --from=security-overlay /security-overlay/ /
 
-ARG VYRAL_IMAGE_VERSION=0.3.7
+ARG VYRAL_IMAGE_VERSION=0.3.8
 ARG VYRAL_IMAGE_REVISION=local
 LABEL org.opencontainers.image.title="Vyral Server" \
       org.opencontainers.image.description="Provider-portable records, retrieval, durable execution, and MCP server" \
