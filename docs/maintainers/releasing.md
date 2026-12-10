@@ -118,16 +118,18 @@ GitHub-verified signed `server-v0.3.1` tag at current `main` and a successful
 Release Integrity run for that commit. It does not republish the unaffected
 NuGet, PyPI, or npm artifacts.
 
-The server's `0.3.7` security patch is container-only:
+The server's `0.3.8` security patch is container-only:
 [`packaging/worker-container-release.json`](../../packaging/worker-container-release.json)
 and the manual [`Publish server container`](../../.github/workflows/publish-worker-container.yml)
-workflow authorize only `ghcr.io/univeracity/vyral-server:0.3.7`. It requires a
-GitHub-verified signed `server-v0.3.7` tag at current `main`, successful canonical
+workflow authorize only `ghcr.io/univeracity/vyral-server:0.3.8`. It requires a
+GitHub-verified signed `server-v0.3.8` tag at current `main`, successful canonical
 Release Integrity evidence containing the hosted-worker receipt, and a second
 MCP and hosted-worker qualification plus pinned Trivy scan against the exact published digest. The
 hosted-worker entrypoint remains preview and hosts only
-`vyral.artifacts.record-ingest`. The patch carries the ASP.NET Core 10.0.15
-[November security fixes](https://github.com/dotnet/announcements/issues/504).
+`vyral.artifacts.record-ingest`. The patch carries
+[ASP.NET Core 10.0.16](https://github.com/dotnet/core/blob/main/release-notes/10.0/10.0.16/10.0.16.md),
+[Ubuntu's December glibc fix](https://ubuntu.com/security/notices/USN-9730-1) and the
+[provider-job replay correction](https://github.com/Univeracity/vyral/pull/205).
 
 Before dispatching it, configure the exact publisher tuple in the cohort
 manifest at each trusted registry: `Univeracity/vyral`, workflow file
