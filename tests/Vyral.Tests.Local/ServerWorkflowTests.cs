@@ -3881,6 +3881,87 @@ public class ServerWorkflowTests
         Assert.True(cancelledCompletedJob.CancellationRequested);
     }
 
+    [Theory]
+    [InlineData("jobs", "startProviderRunJob", null)]
+    [InlineData("run", "runProviderCapability", null)]
+    [InlineData("jobs", "startProviderRunJob", "caller-provided-correlation")]
+    public async Task Server_ProviderAdmissionReplaysWithStableCorrelation(
+        string route, string operationId, string? correlationId)
+    {
+        var dbPath = Path.Combine(Path.GetTempPath(), $"vyral-provider-replay-{Guid.NewGuid():N}.sqlite");
+        var objectsPath = Path.Combine(Path.GetTempPath(), $"vyral-server-objects-{Guid.NewGuid():N}");
+        await using var factory = CreateFactory(dbPath, objectsPath);
+        using var client = factory.CreateClient();
+
+        var path = $"/providers/{DeterministicAiProviderTarget.ProviderId}/{route}";
+        var key = $"provider-replay-{Guid.NewGuid():N}";
+
+        async Task<HttpResponseMessage> Submit(string content)
+        {
+            var body = new JsonObject
+            {
+                ["capability"] = ProviderCapabilityIds.AiChat,
+                ["payload"] = ProviderJson.ToJsonObject(new AiChatRequest
+                {
+                    Messages = { new AiMessage { Role = "user", Content = content } }
+                })
+            };
+            if (correlationId is not null)
+            {
+                body["correlationId"] = correlationId;
+            }
+
+            using var request = new HttpRequestMessage(HttpMethod.Post, path)
+            {
+                Content = JsonContent.Create(body)
+            };
+            request.Headers.Add("Idempotency-Key", key);
+            return await client.SendAsync(request);
+        }
+
+        using var firstResponse = await Submit("Summarize a synthetic note.");
+        Assert.Equal(HttpStatusCode.Accepted, firstResponse.StatusCode);
+        var first = Assert.IsType<ProviderRunJob>(await firstResponse.Content.ReadFromJsonAsync<ProviderRunJob>());
+        Assert.Equal(operationId, first.Admission.OperationId);
+        Assert.False(first.Admission.Replayed);
+        Assert.False(string.IsNullOrWhiteSpace(first.CorrelationId));
+        if (correlationId is not null)
+        {
+            Assert.Equal(correlationId, first.CorrelationId);
+        }
+
+        using var retryResponse = await Submit("Summarize a synthetic note.");
+        Assert.Equal(HttpStatusCode.Accepted, retryResponse.StatusCode);
+        var retry = Assert.IsType<ProviderRunJob>(await retryResponse.Content.ReadFromJsonAsync<ProviderRunJob>());
+        Assert.Equal(first.Id, retry.Id);
+        Assert.Equal(first.CorrelationId, retry.CorrelationId);
+        Assert.Equal(firstResponse.Headers.Location, retryResponse.Headers.Location);
+        Assert.Equal(first.Admission.AdmissionId, retry.Admission.AdmissionId);
+        Assert.Equal(first.Admission.RequestHash, retry.Admission.RequestHash);
+        Assert.True(retry.Admission.Replayed);
+
+        using var conflictResponse = await Submit("Summarize a different note.");
+        Assert.Equal(HttpStatusCode.BadRequest, conflictResponse.StatusCode);
+        var jobs = await client.GetFromJsonAsync<List<ProviderRunJob>>($"/provider-jobs?provider={DeterministicAiProviderTarget.ProviderId}");
+        Assert.Equal(first.Id, Assert.Single(jobs!).Id);
+
+        ProviderRunJob? completed = null;
+        for (var attempt = 0; attempt < 100; attempt++)
+        {
+            completed = await client.GetFromJsonAsync<ProviderRunJob>(first.Admission.StatusUri);
+            if (completed?.Status is not (ProviderJobStatus.Queued or ProviderJobStatus.Running))
+            {
+                break;
+            }
+
+            await Task.Delay(20);
+        }
+        Assert.NotNull(completed);
+        Assert.Equal(ProviderJobStatus.Succeeded, completed.Status);
+        Assert.Equal(first.CorrelationId, completed.CorrelationId);
+        Assert.Equal(first.CorrelationId, Assert.Single(completed.Metering).Subject.CorrelationId);
+    }
+
     [Fact]
     public async Task Server_SignsProviderMeteringWhenConfigured()
     {
