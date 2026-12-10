@@ -12,6 +12,7 @@ on:
       - "Directory.Packages.props"
       - "clients/go/**"
       - "contracts/**"
+      - "scripts/patch-chiseled-libc.sh"
       - "src/**"
       - "workers/execution-smoke-go/**"
   schedule:
